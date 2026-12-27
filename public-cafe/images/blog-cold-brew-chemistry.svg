@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#1b262c"/>
+  <rect x="185" y="75" width="110" height="205" rx="18" fill="#3a2114" stroke="#cde7f0" stroke-width="4"/>
+  <rect x="189" y="80" width="102" height="45" rx="10" fill="#e8c398"/>
+  <text x="240" y="318" text-anchor="middle" fill="#e0f2f8" font-family="Georgia,serif" font-size="20" font-weight="bold">Nitro Cold Brew Chemistry</text>
+</svg>

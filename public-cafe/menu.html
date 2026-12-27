@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — ID Coffee &amp; Shakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/cafe.css" />
+</head>
+<body class="bg-[#faf5ee] text-[#2c1a10] min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9c5a25]">Handcrafted Menu</span>
+        <h1 class="font-serif text-4xl font-bold mt-1">Coffee, Cold Brew &amp; Shakes</h1>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="menu-search" type="search" placeholder="Search lattes, shakes, matcha..." class="px-4 py-2.5 rounded-xl bg-white border border-[#d6bfa7] text-sm sm:w-64" />
+        <select id="menu-sort" class="px-4 py-2.5 rounded-xl bg-white border border-[#d6bfa7] text-sm">
+          <option value="featured">Sort: Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="name_asc">Name: A - Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="menu-categories" class="flex flex-wrap gap-2 mb-6"></div>
+    <div id="menu-count" class="text-xs font-semibold uppercase tracking-wider text-[#6b5344] mb-4"></div>
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <script src="/js/cafe-app.js"></script>
+  <script>
+    (async () => {
+      await CafeApp.renderHeader('menu');
+      let activeCategory = new URLSearchParams(location.search).get('category') || 'all';
+      let search = '';
+      let sort = 'featured';
+
+      const { categories = [] } = await CafeApp.api('/api/categories');
+      const catBar = document.getElementById('menu-categories');
+
+      function renderCats() {
+        const allBtn = `<button data-cat="all" class="px-4 py-2 rounded-full text-sm font-semibold ${activeCategory === 'all' ? 'bg-[#2c1a10] text-[#faf5ee]' : 'bg-white border border-[#d6bfa7] text-[#2c1a10]'}">✨ All Drinks</button>`;
+        catBar.innerHTML = allBtn + categories.map((c) => `
+          <button data-cat="${CafeApp.escapeHtml(c.slug)}" class="px-4 py-2 rounded-full text-sm font-semibold ${activeCategory === c.slug ? 'bg-[#2c1a10] text-[#faf5ee]' : 'bg-white border border-[#d6bfa7] text-[#2c1a10]'}">
+            ${CafeApp.escapeHtml(c.icon || '☕')} ${CafeApp.escapeHtml(c.name)}
+          </button>`).join('');
+        catBar.querySelectorAll('[data-cat]').forEach((b) => {
+          b.onclick = () => { activeCategory = b.dataset.cat; renderCats(); loadItems(); };
+        });
+      }
+
+      async function loadItems() {
+        const qs = new URLSearchParams();
+        if (activeCategory !== 'all') qs.set('category', activeCategory);
+        if (search.trim()) qs.set('search', search.trim());
+        if (sort !== 'featured') qs.set('sort', sort);
+        const { items = [] } = await CafeApp.api(`/api/items?${qs.toString()}`);
+        document.getElementById('menu-count').textContent = `${items.length} drink${items.length === 1 ? '' : 's'} available`;
+        document.getElementById('menu-grid').innerHTML = items.length
+          ? items.map(CafeApp.itemCardHtml).join('')
+          : '<div class="col-span-full text-center py-14 bg-white rounded-2xl border border-[#eadbc9]">No drinks match your filter.</div>';
+      }
+
+      document.getElementById('menu-search').addEventListener('input', (e) => { search = e.target.value; loadItems(); });
+      document.getElementById('menu-sort').addEventListener('change', (e) => { sort = e.target.value; loadItems(); });
+      renderCats();
+      loadItems();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="idGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7dca4"/>
+      <stop offset="50%" stop-color="#d4a353"/>
+      <stop offset="100%" stop-color="#9e6d24"/>
+    </linearGradient>
+    <radialGradient id="idBg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#2e190f"/>
+      <stop offset="100%" stop-color="#0e0805"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#idBg)"/>
+  <rect x="4" y="4" width="112" height="112" rx="24" stroke="url(#idGold)" stroke-width="2" opacity="0.8"/>
+  <path d="M52 22 C50 15, 57 12, 55 6" stroke="url(#idGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M65 23 C63 16, 70 13, 68 7" stroke="url(#idGold)" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+  <text x="27" y="80" font-family="Georgia, serif" font-size="48" font-weight="700" fill="url(#idGold)" letter-spacing="1">I</text>
+  <text x="48" y="80" font-family="Georgia, serif" font-size="48" font-weight="700" fill="url(#idGold)">D</text>
+  <ellipse cx="60" cy="96" rx="22" ry="4" fill="url(#idGold)" opacity="0.35"/>
+  <path d="M54 94 C54 89, 66 89, 66 94 C66 99, 54 99, 54 94 Z" fill="url(#idGold)"/>
+  <path d="M59.5 89.5 C61 92, 59 96, 60.5 98.5" stroke="#180d07" stroke-width="1.3" stroke-linecap="round"/>
+</svg>

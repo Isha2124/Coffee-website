@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Coffee &amp; Shakes — Handcrafted Espresso, Nitro Cold Brew &amp; Thick Shakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/cafe.css" />
+</head>
+<body class="bg-[#faf5ee] text-[#2c1a10] min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+    <section class="bg-gradient-to-br from-[#2c1a10] via-[#3f2517] to-[#633b22] text-[#faf5ee] py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+        <div class="space-y-6">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-widest bg-[#c88a4b]/20 text-[#f5d5a8] border border-[#c88a4b]/40">
+            Freshly Roasted • Small Batch
+          </span>
+          <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">
+            Craft Espresso, Nitro Brew &amp; <span class="text-[#e8b272]">Velvet Shakes</span>.
+          </h1>
+          <p class="text-[#e6d5c3] text-base sm:text-lg max-w-xl">
+            From 18-hour cascading nitro cold brew to Belgian dark chocolate thick shakes — made to order with real cream emulsions and zero artificial syrups.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/menu" class="px-7 py-3.5 rounded-full bg-[#c88a4b] text-[#2c1a10] font-bold text-sm hover:bg-[#d89c5e]">Explore Full Menu</a>
+            <a href="/blogs" class="px-7 py-3.5 rounded-full border border-[#e6d5c3]/40 text-[#faf5ee] font-semibold text-sm hover:bg-white/10">Brew Science Journal</a>
+          </div>
+        </div>
+        <div class="relative flex flex-col items-center gap-5">
+          <div class="relative w-full max-w-md animate-float-slow">
+            <img src="/images/hero-coffee-shake.jpg" alt="ID Coffee &amp; Shakes" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-2xl border border-white/15" />
+            <div class="absolute -top-4 left-1/3 flex gap-3 pointer-events-none">
+              <span class="steam-1 w-2 h-8 rounded-full bg-[#f5d5a8]/50 blur-[2px]"></span>
+              <span class="steam-2 w-2 h-10 rounded-full bg-[#f5d5a8]/40 blur-[2px]"></span>
+              <span class="steam-3 w-2 h-7 rounded-full bg-[#f5d5a8]/45 blur-[2px]"></span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur animate-float-alt text-center">
+              <div class="text-2xl">☕</div>
+              <div class="font-serif text-sm font-bold mt-1">9-Bar Espresso</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur animate-float-slow text-center">
+              <div class="text-2xl">🧊</div>
+              <div class="font-serif text-sm font-bold mt-1">18h Nitro Brew</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur animate-float-alt text-center">
+              <div class="text-2xl">🥤</div>
+              <div class="font-serif text-sm font-bold mt-1">Thick Shakes</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur animate-float-slow text-center">
+              <div class="text-2xl">🍵</div>
+              <div class="font-serif text-sm font-bold mt-1">Uji Matcha</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex items-end justify-between mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9c5a25]">Curated Selection</span>
+          <h2 class="font-serif text-3xl font-bold mt-1">Featured Drinks &amp; Shakes</h2>
+        </div>
+        <a href="/menu" class="text-sm font-semibold text-[#9c5a25] hover:underline">View all →</a>
+      </div>
+      <div id="featured-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section class="bg-[#f3e8da] py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-serif text-2xl font-bold mb-6">Active Promo Codes</h2>
+        <div id="promo-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/cafe-app.js"></script>
+  <script>
+    (async () => {
+      await CafeApp.renderHeader('home');
+      const { items = [], discounts = [] } = await CafeApp.api('/api/catalog');
+      const featured = items.filter((i) => i.is_featured).slice(0, 6);
+      const list = featured.length ? featured : items.slice(0, 6);
+      document.getElementById('featured-grid').innerHTML = list.map(CafeApp.itemCardHtml).join('');
+
+      document.getElementById('promo-list').innerHTML = discounts.length
+        ? discounts.map((d) => `
+            <div class="p-4 rounded-xl bg-white border border-[#e5d5c3] flex items-center justify-between gap-3">
+              <div>
+                <div class="font-mono font-bold text-[#9c5a25]">${CafeApp.escapeHtml(d.code)}</div>
+                <div class="text-sm font-semibold">${CafeApp.escapeHtml(d.title)}</div>
+                <div class="text-xs text-[#6b5344]">Min order ${CafeApp.formatINR(d.min_order)}</div>
+              </div>
+              <button onclick="navigator.clipboard?.writeText('${CafeApp.escapeHtml(d.code)}');CafeApp.toast('Copied ${CafeApp.escapeHtml(d.code)}')" class="px-3 py-1.5 rounded-lg bg-[#faf5ee] border border-[#d6bfa7] text-xs font-semibold">Copy</button>
+            </div>`).join('')
+        : '<p class="text-sm text-[#6b5344]">No active promo codes right now.</p>';
+    })();
+  </script>
+</body>
+</html>

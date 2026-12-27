@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#2b1910"/>
+  <circle cx="240" cy="180" r="110" fill="#4e2e1b"/>
+  <circle cx="240" cy="180" r="78" fill="#c88a4b" opacity="0.25"/>
+  <text x="240" y="172" text-anchor="middle" font-size="64">⚙️</text>
+  <text x="240" y="232" text-anchor="middle" fill="#f7ead9" font-family="Georgia,serif" font-size="22" font-weight="bold">Espresso Extraction Physics</text>
+</svg>

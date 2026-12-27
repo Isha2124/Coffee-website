@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brew Journal — ID Coffee &amp; Shakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#faf5ee] text-[#2c1a10] min-h-screen flex flex-col">
+  <div id="site-header"></div>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+    <h1 class="font-serif text-4xl font-bold mb-2">Brew Science Journal</h1>
+    <p class="text-[#6b5344] mb-8">Deep dives into espresso extraction, nitro cold brew, and thick shake emulsions.</p>
+    <div id="blog-list" class="grid md:grid-cols-3 gap-6"></div>
+    <article id="blog-reader" class="hidden mt-10 bg-white p-8 rounded-2xl border border-[#eadbc9] prose max-w-none"></article>
+  </main>
+  <script src="/js/cafe-app.js"></script>
+  <script>
+    (async () => {
+      await CafeApp.renderHeader('blogs');
+      const { blogs = [] } = await CafeApp.api('/api/blogs');
+      document.getElementById('blog-list').innerHTML = blogs.map((b) => `
+        <div class="bg-white p-5 rounded-2xl border border-[#eadbc9] flex flex-col justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-[#9c5a25]">${CafeApp.escapeHtml(b.category)} • ${CafeApp.escapeHtml(b.read_time)}</div>
+            <h2 class="font-serif text-xl font-bold mt-2">${CafeApp.escapeHtml(b.title)}</h2>
+            <p class="text-sm text-[#6b5344] mt-2">${CafeApp.escapeHtml(b.excerpt)}</p>
+          </div>
+          <button onclick="openPost('${CafeApp.escapeHtml(b.slug)}')" class="self-start px-4 py-2 rounded-full bg-[#2c1a10] text-[#faf5ee] text-xs font-semibold">Read Article</button>
+        </div>`).join('');
+
+      window.openPost = async (slug) => {
+        const { blog } = await CafeApp.api(`/api/blogs/${slug}`);
+        const reader = document.getElementById('blog-reader');
+        reader.classList.remove('hidden');
+        reader.innerHTML = `<h2 class="font-serif text-3xl font-bold mb-4">${CafeApp.escapeHtml(blog.title)}</h2><div>${blog.content_html}</div>`;
+        reader.scrollIntoView({ behavior: 'smooth' });
+      };
+    })();
+  </script>
+</body>
+</html>

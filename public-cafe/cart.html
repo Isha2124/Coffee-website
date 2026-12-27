@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart &amp; Checkout — ID Coffee &amp; Shakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#faf5ee] text-[#2c1a10] min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
+    <h1 class="font-serif text-3xl font-bold mb-6">Your Cart &amp; Checkout</h1>
+    <div id="order-success" class="hidden p-6 rounded-2xl bg-emerald-50 border border-emerald-200 mb-6"></div>
+
+    <div class="grid lg:grid-cols-12 gap-8">
+      <section class="lg:col-span-7 space-y-4">
+        <div id="cart-items" class="space-y-3"></div>
+      </section>
+
+      <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-[#eadbc9] h-fit space-y-5">
+        <h2 class="font-serif text-xl font-bold">Order Summary</h2>
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="Promo code" class="flex-1 px-3.5 py-2 rounded-xl border border-[#d6bfa7] text-sm uppercase" />
+          <button id="apply-promo-btn" type="button" class="px-4 py-2 rounded-xl bg-[#2c1a10] text-[#faf5ee] text-sm font-semibold">Apply</button>
+        </div>
+        <div id="summary-lines" class="space-y-2 text-sm border-t border-b border-[#f0e3d3] py-4"></div>
+
+        <form id="checkout-form" class="space-y-3">
+          <input id="c-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6bfa7] text-sm" />
+          <input id="c-contact" required placeholder="10-digit Phone Number" maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6bfa7] text-sm" />
+          <input id="c-email" type="email" placeholder="Email (optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6bfa7] text-sm" />
+          <textarea id="c-address" required rows="2" placeholder="Delivery address or Table #" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d6bfa7] text-sm"></textarea>
+          <div class="grid grid-cols-2 gap-3">
+            <select id="c-type" class="px-3 py-2.5 rounded-xl border border-[#d6bfa7] text-sm">
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup</option>
+              <option value="dine-in">Dine-in</option>
+            </select>
+            <select id="c-pay" class="px-3 py-2.5 rounded-xl border border-[#d6bfa7] text-sm">
+              <option value="cod">Cash on Delivery</option>
+              <option value="upi">UPI</option>
+              <option value="card">Card</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-[#2c1a10] text-[#faf5ee] font-bold text-sm hover:bg-[#472a19]">Place Order</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/cafe-app.js"></script>
+  <script>
+    (async () => {
+      const user = await CafeApp.renderHeader('cart');
+      if (user) {
+        document.getElementById('c-name').value = user.name || '';
+        document.getElementById('c-contact').value = user.contact || '';
+        document.getElementById('c-email').value = user.email || '';
+        document.getElementById('c-address').value = user.address || '';
+      }
+
+      let appliedDiscount = null;
+
+      function renderCart() {
+        const cart = CafeApp.getCart();
+        const container = document.getElementById('cart-items');
+        if (!cart.length) {
+          container.innerHTML = '<div class="p-8 bg-white rounded-2xl border border-[#eadbc9] text-center">Your cart is empty. <a href="/menu" class="text-[#9c5a25] font-semibold underline">Browse menu</a></div>';
+        } else {
+          container.innerHTML = cart.map((item, idx) => `
+            <div class="p-4 bg-white rounded-2xl border border-[#eadbc9] flex items-center justify-between gap-4">
+              <div>
+                <div class="font-bold">${CafeApp.escapeHtml(item.name)}</div>
+                <div class="text-xs text-[#6b5344]">${CafeApp.formatINR(item.price)} each</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="updateQty(${idx}, -1)" class="w-8 h-8 rounded-full border border-[#d6bfa7]">-</button>
+                <span class="w-6 text-center font-semibold">${item.quantity}</span>
+                <button onclick="updateQty(${idx}, 1)" class="w-8 h-8 rounded-full border border-[#d6bfa7]">+</button>
+                <span class="w-16 text-right font-bold">${CafeApp.formatINR(item.price * item.quantity)}</span>
+              </div>
+            </div>`).join('');
+        }
+
+        const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        const discountAmt = appliedDiscount ? Math.min(appliedDiscount.discount_amount, subtotal) : 0;
+        const taxable = Math.max(0, subtotal - discountAmt);
+        const tax = Math.round(taxable * 0.05 * 100) / 100;
+        const orderType = document.getElementById('c-type').value;
+        const delivery = cart.length && orderType === 'delivery' && taxable < 499 ? 35 : 0;
+        const total = taxable + tax + delivery;
+
+        document.getElementById('summary-lines').innerHTML = `
+          <div class="flex justify-between"><span>Subtotal</span><span>${CafeApp.formatINR(subtotal)}</span></div>
+          ${discountAmt ? `<div class="flex justify-between text-emerald-700"><span>Discount (${CafeApp.escapeHtml(appliedDiscount.code)})</span><span>-${CafeApp.formatINR(discountAmt)}</span></div>` : ''}
+          <div class="flex justify-between"><span>GST (5%)</span><span>${CafeApp.formatINR(tax)}</span></div>
+          <div class="flex justify-between"><span>Delivery</span><span>${delivery ? CafeApp.formatINR(delivery) : 'Free'}</span></div>
+          <div class="flex justify-between font-bold text-base pt-2"><span>Total</span><span>${CafeApp.formatINR(total)}</span></div>
+        `;
+      }
+
+      window.updateQty = (idx, delta) => {
+        const cart = CafeApp.getCart();
+        cart[idx].quantity += delta;
+        if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+        CafeApp.saveCart(cart);
+        renderCart();
+      };
+
+      document.getElementById('c-type').addEventListener('change', renderCart);
+
+      document.getElementById('apply-promo-btn').addEventListener('click', async () => {
+        const code = document.getElementById('promo-input').value.trim();
+        const subtotal = CafeApp.getCart().reduce((s, i) => s + i.price * i.quantity, 0);
+        try {
+          const res = await CafeApp.api('/api/discounts/validate', {
+            method: 'POST',
+            body: JSON.stringify({ code, subtotal })
+          });
+          appliedDiscount = res.discount;
+          CafeApp.toast(`Applied ${appliedDiscount.code}`);
+          renderCart();
+        } catch (err) {
+          appliedDiscount = null;
+          CafeApp.toast(err.message, 'error');
+          renderCart();
+        }
+      });
+
+      document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cart = CafeApp.getCart();
+        if (!cart.length) return CafeApp.toast('Your cart is empty.', 'error');
+        try {
+          const res = await CafeApp.api('/api/orders', {
+            method: 'POST',
+            body: JSON.stringify({
+              customer_name: document.getElementById('c-name').value,
+              customer_contact: document.getElementById('c-contact').value,
+              customer_email: document.getElementById('c-email').value,
+              delivery_address: document.getElementById('c-address').value,
+              order_type: document.getElementById('c-type').value,
+              payment_method: document.getElementById('c-pay').value,
+              discount_code: appliedDiscount ? appliedDiscount.code : '',
+              items: cart.map((c) => ({ item_id: c.id, quantity: c.quantity }))
+            })
+          });
+          CafeApp.saveCart([]);
+          appliedDiscount = null;
+          renderCart();
+          const box = document.getElementById('order-success');
+          box.classList.remove('hidden');
+          box.innerHTML = `<div class="font-bold text-emerald-900">${CafeApp.escapeHtml(res.message)}</div><div class="text-sm text-emerald-800 mt-1">Order Number: <strong>${CafeApp.escapeHtml(res.order.order_number)}</strong> • Total: <strong>${CafeApp.formatINR(res.order.total_amount)}</strong></div>`;
+        } catch (err) {
+          CafeApp.toast(err.message, 'error');
+        }
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

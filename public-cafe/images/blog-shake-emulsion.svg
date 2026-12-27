@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+  <rect width="480" height="360" fill="#3f2415"/>
+  <circle cx="195" cy="175" r="55" fill="#e8b272" opacity="0.35"/>
+  <circle cx="275" cy="165" r="70" fill="#fff5e6" opacity="0.2"/>
+  <text x="240" y="178" text-anchor="middle" font-size="60">🥛</text>
+  <text x="240" y="242" text-anchor="middle" fill="#f7ead9" font-family="Georgia,serif" font-size="21" font-weight="bold">Shake Emulsion Engineering</text>
+</svg>

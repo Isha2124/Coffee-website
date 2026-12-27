@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Luxury Coffee — Artisanal Espresso, Cold Brew &amp; Golden Café</title>
+  <meta name="description" content="Experience ID Luxury Coffee: freshly brewed 9-bar espresso, velvet caramel lattes, 18-hour Kyoto cold brew, and small-batch reserve beans delivered fresh with warm golden hospitality." />
+  <meta name="keywords" content="ID Luxury Coffee, artisanal coffee, specialty espresso, Kyoto cold brew, velvet latte, luxury coffee store, order coffee online, coffee delivery" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="ID Luxury Coffee — Artisanal Espresso &amp; Golden Café" />
+  <meta property="og:description" content="Freshly brewed luxury espresso, cold brew, and reserve beans crafted in small batches." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="/images/id-favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "ID Luxury Coffee",
+    "description": "Luxury coffee roastery and café offering signature espresso, artisan lattes, 18-hour cold brew, and reserve whole beans.",
+    "servesCuisine": "Specialty Coffee, Espresso, Cold Brew",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1">
+    <!-- 1. HERO SECTION: Text Left, Coffee Image + Floating Elements Right -->
+    <section class="relative overflow-hidden theme-hero py-16 sm:py-24">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#d4a353]/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 left-10 w-80 h-80 rounded-full bg-[#9c5a25]/20 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+        <!-- Left Text -->
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-[0.2em] bg-[#d4a353]/15 text-[#9c6a21] border border-[#d4a353]/40">
+            ✦ Roasted Weekly • Warm Golden Extraction
+          </span>
+          <h1 class="font-serif-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.06]">
+            Luxury Coffee, <span class="gold-gradient-text">Brewed in Gold.</span>
+          </h1>
+          <p class="theme-hero-sub text-base sm:text-lg max-w-xl leading-relaxed">
+            Savor 9-bar golden crema espresso, 18-hour Kyoto cold brew, and velvet caramel lattes crafted from 86+ point single-origin harvests in an elevated café atmosphere.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="/menu" class="px-8 py-4 rounded-full btn-gold text-sm tracking-wide">
+              Explore Menu →
+            </a>
+            <a href="#about" class="px-8 py-4 rounded-full border border-[#d4a353]/55 text-[#9c6a21] font-semibold text-sm hover:bg-[#d4a353]/10 transition">
+              Our Story
+            </a>
+          </div>
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-[#d4a353]/25 max-w-md">
+            <div>
+              <div class="font-serif-display text-3xl font-bold text-[#9c6a21]">9-Bar</div>
+              <div class="text-xs theme-hero-sub">Golden Crema</div>
+            </div>
+            <div>
+              <div class="font-serif-display text-3xl font-bold text-[#9c6a21]">18h</div>
+              <div class="text-xs theme-hero-sub">Kyoto Cold Drip</div>
+            </div>
+            <div>
+              <div class="font-serif-display text-3xl font-bold text-[#9c6a21]">Free</div>
+              <div class="text-xs theme-hero-sub">Delivery \$25+</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Coffee Visual + Floating Coffee Elements -->
+        <div class="relative flex justify-center items-center">
+          <div class="relative w-full max-w-md">
+            <!-- Steam Wisps -->
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 flex gap-4 z-20 pointer-events-none">
+              <span class="steam-wisp-1 w-2.5 h-12 rounded-full bg-[#f6d99c]/55 blur-[2px]"></span>
+              <span class="steam-wisp-2 w-3 h-14 rounded-full bg-[#f6d99c]/45 blur-[2px]"></span>
+              <span class="steam-wisp-3 w-2.5 h-11 rounded-full bg-[#f6d99c]/50 blur-[2px]"></span>
+            </div>
+
+            <!-- Main Hero Cup Card -->
+            <div class="relative rounded-3xl overflow-hidden border border-[#d4a353]/40 shadow-2xl bg-[#160b06] animate-float-slow">
+              <img src="/images/hero-coffee.jpg" alt="ID Golden Crema Espresso Cup" class="w-full h-80 sm:h-96 object-cover" />
+              <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#0b0603] via-[#0b0603]/80 to-transparent flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] uppercase tracking-widest text-[#d4a353] font-semibold">House Reserve</span>
+                  <div class="font-serif-display text-xl font-bold text-[#faf3e8]">ID Golden Crema</div>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#d4a353] text-[#140a05] text-xs font-bold">\$5.50</span>
+              </div>
+            </div>
+
+            <!-- Floating Coffee Elements -->
+            <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#1c0f08]/95 border border-[#d4a353]/45 shadow-xl absolute -left-8 top-12 animate-float-alt backdrop-blur">
+              <span class="text-xl">☕</span>
+              <div>
+                <div class="text-xs font-bold text-[#f6d99c]">Single-Origin</div>
+                <div class="text-[11px] text-[#bfa88e]">Ethiopia &amp; Brazil</div>
+              </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#1c0f08]/95 border border-[#d4a353]/45 shadow-xl absolute -right-6 bottom-20 animate-float-slow backdrop-blur">
+              <span class="text-xl">✨</span>
+              <div>
+                <div class="text-xs font-bold text-[#f6d99c]">4.9 ★ Rated</div>
+                <div class="text-[11px] text-[#bfa88e]">Freshly Brewed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT US / OUR STORY SECTION (Image & Text Side by Side) -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden border border-[#d4a353]/35 shadow-2xl">
+            <img src="/images/about-cafe.jpg" alt="Inside ID Luxury Coffee Roastery" class="w-full h-80 sm:h-[420px] object-cover hover:scale-105 transition duration-700" />
+          </div>
+          <div class="absolute -bottom-5 -right-3 sm:right-6 px-6 py-4 rounded-2xl bg-[#160b06] text-[#faf3e8] border border-[#d4a353]/45 shadow-xl">
+            <div class="font-serif-display text-2xl font-bold text-[#f6d99c]">100% Arabica</div>
+            <div class="text-xs text-[#bfa88e]">Micro-Batch Roasted Weekly</div>
+          </div>
+        </div>
+
+        <div class="space-y-5">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#b88435]">About Us • Our Story</span>
+          <h2 class="font-serif-display text-4xl sm:text-5xl font-bold leading-tight">
+            Where Warm Golden Lighting Meets <span class="gold-gradient-text">Artisanal Roasting</span>
+          </h2>
+          <p class="text-muted leading-relaxed">
+            Founded with a singular obsession for aroma, texture, and warmth, <strong>ID</strong> transforms everyday coffee into an unhurried luxury ritual. Every bean is ethically sourced from high-altitude estates and roasted in small batches to coax out natural caramel, dark cacao, and toasted hazelnut notes.
+          </p>
+          <p class="text-muted leading-relaxed">
+            Whether you visit our velvet-lit espresso bar or order freshly brewed cups and whole-bean reserves to your doorstep, every pour is calibrated to perfection.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-4">
+            <a href="/menu" class="px-6 py-3 rounded-full btn-gold text-sm">Discover Our Roasts</a>
+            <a href="/blogs" class="px-6 py-3 rounded-full border border-[#d4a353]/50 font-semibold text-sm hover:bg-[#d4a353]/10 transition">Read Our Journal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. POPULAR PICKS SECTION (4 Product Cards + Interactive Carousel) -->
+    <section class="py-16 surface-elevated">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#b88435]">Curated Favorites</span>
+            <h2 class="font-serif-display text-4xl font-bold mt-1">Popular Picks</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="carousel-prev" type="button" aria-label="Previous picks"
+              class="w-10 h-10 rounded-full border border-[#d4a353]/50 flex items-center justify-center hover:bg-[#d4a353] hover:text-[#160c06] transition font-bold cursor-pointer">←</button>
+            <button id="carousel-next" type="button" aria-label="Next picks"
+              class="w-10 h-10 rounded-full border border-[#d4a353]/50 flex items-center justify-center hover:bg-[#d4a353] hover:text-[#160c06] transition font-bold cursor-pointer">→</button>
+            <a href="/menu" class="ml-2 text-sm font-semibold text-[#b88435] hover:underline">Full Menu →</a>
+          </div>
+        </div>
+
+        <div id="popular-picks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <div id="carousel-dots" class="flex justify-center gap-2 mt-8"></div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS SECTION WITH ICONS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#b88435]">The ID Standard</span>
+        <h2 class="font-serif-display text-4xl font-bold mt-1">Crafted for Effortless Luxury</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#d4a353]/15 border border-[#d4a353]/35 flex items-center justify-center text-2xl">🚚</div>
+          <h3 class="font-serif-display text-2xl font-bold">Free Delivery</h3>
+          <p class="text-sm text-muted">Complimentary thermal-insulated express delivery on all orders of \$25 or more.</p>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#d4a353]/15 border border-[#d4a353]/35 flex items-center justify-center text-2xl">⚡</div>
+          <h3 class="font-serif-display text-2xl font-bold">Fresh &amp; Fast</h3>
+          <p class="text-sm text-muted">Brewed to order in minutes and roasted weekly so every cup arrives aromatic and hot.</p>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#d4a353]/15 border border-[#d4a353]/35 flex items-center justify-center text-2xl">🔒</div>
+          <h3 class="font-serif-display text-2xl font-bold">Secure Payment</h3>
+          <p class="text-sm text-muted">256-bit encrypted checkout supporting cards, digital wallets, and cash on delivery.</p>
+        </div>
+        <div class="surface-card rounded-2xl p-6 space-y-3">
+          <div class="w-12 h-12 rounded-xl bg-[#d4a353]/15 border border-[#d4a353]/35 flex items-center justify-center text-2xl">🏆</div>
+          <h3 class="font-serif-display text-2xl font-bold">86+ Pt Arabica</h3>
+          <p class="text-sm text-muted">Ethically sourced micro-lots cupped by master roasters for zero-bitterness sweetness.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOYALTY REWARDS & ACTIVE DISCOUNTS -->
+    <section id="loyalty" class="theme-loyalty py-16 border-y border-[#d4a353]/25">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#9c6a21]">ID Golden Reserve</span>
+          <h2 class="font-serif-display text-4xl font-bold">Loyalty Rewards That Pour Back</h2>
+          <p class="theme-hero-sub leading-relaxed">
+            Receive <strong>100 welcome points</strong> the moment you create an ID account, plus <strong>10 points per \$1</strong> on every coffee order. Unlock complimentary artisan espressos, priority micro-lot drops, and birthday treats.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/register" class="px-7 py-3 rounded-full btn-gold text-sm">Join Rewards Free</a>
+            <a href="/orders" class="px-7 py-3 rounded-full border border-[#d4a353]/55 text-[#9c6a21] text-sm font-semibold hover:bg-[#d4a353]/10 transition">View My Points</a>
+          </div>
+        </div>
+        <div class="surface-card rounded-3xl p-6">
+          <h3 class="font-serif-display text-2xl font-bold text-[#9c6a21] mb-4">Active Promo Codes</h3>
+          <div id="home-discounts" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. COFFEE JOURNAL (BLOGS PREVIEW) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#b88435]">Coffee Journal</span>
+          <h2 class="font-serif-display text-4xl font-bold mt-1">Stories &amp; Brewing Guides</h2>
+        </div>
+        <a href="/blogs" class="text-sm font-semibold text-[#b88435] hover:underline">All Articles →</a>
+      </div>
+      <div id="home-blogs-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 7. CONTACT US SECTION -->
+    <section id="contact" class="py-16 surface-elevated">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-start">
+        <div class="space-y-4">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#b88435]">Concierge &amp; Café</span>
+          <h2 class="font-serif-display text-4xl font-bold">Contact Us</h2>
+          <p class="text-muted text-sm leading-relaxed">
+            Questions about private coffee tastings, wholesale reserve beans, or an active delivery? Reach our café concierge anytime.
+          </p>
+          <div class="space-y-2 text-sm pt-2">
+            <div>📍 <strong>Flagship Roastery:</strong> 42 Golden Roast Ave, Espresso District</div>
+            <div>📞 <strong>Concierge Line:</strong> +1 (555) 234-8890</div>
+            <div>✉️ <strong>Email:</strong> concierge@idcoffee.com</div>
+            <div>🕒 <strong>Hours:</strong> Daily, 7:00 AM – 10:00 PM</div>
+          </div>
+        </div>
+        <form id="contact-form" class="surface-card rounded-2xl p-6 space-y-4">
+          <input type="text" name="name" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm focus:outline-none focus:border-[#d4a353]" />
+          <input type="email" name="email" required placeholder="Email Address" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm focus:outline-none focus:border-[#d4a353]" />
+          <input type="text" name="subject" placeholder="Subject" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm focus:outline-none focus:border-[#d4a353]" />
+          <textarea name="message" rows="3" required placeholder="How can we craft your day?" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm focus:outline-none focus:border-[#d4a353]"></textarea>
+          <button type="submit" class="w-full py-3 rounded-xl btn-gold text-sm">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      let popularProducts = [];
+      let carouselIndex = 0;
+
+      function renderCarousel() {
+        const grid = document.getElementById('popular-picks-grid');
+        const dots = document.getElementById('carousel-dots');
+        if (!grid || popularProducts.length === 0) return;
+
+        const visible = [];
+        const count = Math.min(4, popularProducts.length);
+        for (let i = 0; i < count; i++) {
+          visible.push(popularProducts[(carouselIndex + i) % popularProducts.length]);
+        }
+
+        grid.innerHTML = visible
+          .map(
+            (p) => `
+          <article class="surface-card rounded-2xl overflow-hidden flex flex-col">
+            <a href="/product/${p.slug}" class="block relative overflow-hidden">
+              <img src="${p.image_url}" alt="${IDApp.escapeHtml(p.name)}" class="w-full h-52 object-cover hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#140a05]/85 text-[#f6d99c] border border-[#d4a353]/40">
+                ${IDApp.escapeHtml(p.roast_level || 'Signature')}
+              </span>
+            </a>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <a href="/product/${p.slug}" class="font-serif-display text-2xl font-bold hover:text-[#b88435] transition block">${IDApp.escapeHtml(p.name)}</a>
+                <p class="text-xs text-muted mt-1">${IDApp.escapeHtml(p.subtitle)}</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-[#d4a353]/20">
+                <div>
+                  <span class="text-lg font-bold text-[#b88435]">${IDApp.formatMoney(p.price)}</span>
+                  ${p.compare_at_price ? `<span class="text-xs line-through text-muted ml-1">${IDApp.formatMoney(p.compare_at_price)}</span>` : ''}
+                </div>
+                <button type="button" data-add-id="${p.id}" class="px-4 py-2 rounded-full btn-gold text-xs cursor-pointer">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+
+        grid.querySelectorAll('[data-add-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const prod = popularProducts.find((x) => Number(x.id) === Number(btn.dataset.addId));
+            if (prod) IDApp.addToCart(prod, 1);
+          });
+        });
+
+        if (dots) {
+          dots.innerHTML = popularProducts
+            .map(
+              (_, idx) => `
+            <button type="button" aria-label="Slide ${idx + 1}" data-dot="${idx}"
+              class="h-2.5 rounded-full transition-all cursor-pointer ${idx === carouselIndex ? 'w-8 bg-[#d4a353]' : 'w-2.5 bg-[#d4a353]/35'}"></button>
+          `
+            )
+            .join('');
+          dots.querySelectorAll('[data-dot]').forEach((d) => {
+            d.addEventListener('click', () => {
+              carouselIndex = Number(d.dataset.dot);
+              renderCarousel();
+            });
+          });
+        }
+      }
+
+      document.getElementById('carousel-prev')?.addEventListener('click', () => {
+        if (!popularProducts.length) return;
+        carouselIndex = (carouselIndex - 1 + popularProducts.length) % popularProducts.length;
+        renderCarousel();
+      });
+
+      document.getElementById('carousel-next')?.addEventListener('click', () => {
+        if (!popularProducts.length) return;
+        carouselIndex = (carouselIndex + 1) % popularProducts.length;
+        renderCarousel();
+      });
+
+      // Load popular products
+      const prodRes = await fetch('/api/products?popular=1');
+      if (prodRes.ok) {
+        const data = await prodRes.json();
+        popularProducts = data.products || [];
+        renderCarousel();
+      }
+
+      // Load active discounts
+      const discRes = await fetch('/api/discounts/active');
+      if (discRes.ok) {
+        const { discounts } = await discRes.json();
+        const host = document.getElementById('home-discounts');
+        host.innerHTML = discounts.length
+          ? discounts
+              .map(
+                (d) => `
+            <div class="flex items-center justify-between p-3.5 rounded-xl surface-elevated">
+              <div>
+                <div class="font-bold text-[#9c6a21] tracking-wider">${IDApp.escapeHtml(d.code)}</div>
+                <div class="text-xs text-muted">${IDApp.escapeHtml(d.description || `${d.value}${d.type === 'percent' ? '%' : '$'} off`)}</div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-[#d4a353]/20 text-[#9c6a21] text-xs font-bold">
+                ${d.type === 'percent' ? `${d.value}% OFF` : `$${d.value} OFF`}
+              </span>
+            </div>`
+              )
+              .join('')
+          : '<p class="text-sm text-[#bfa88e]">Check back soon for seasonal reserve codes.</p>';
+      }
+
+      // Load blogs preview
+      const blogRes = await fetch('/api/blogs');
+      if (blogRes.ok) {
+        const { blogs } = await blogRes.json();
+        document.getElementById('home-blogs-grid').innerHTML = (blogs || [])
+          .slice(0, 3)
+          .map(
+            (b) => `
+          <article class="surface-card rounded-2xl overflow-hidden flex flex-col">
+            <a href="/blogs/${b.slug}">
+              <img src="${b.image_url}" alt="${IDApp.escapeHtml(b.title)}" class="w-full h-48 object-cover" />
+            </a>
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="text-xs text-[#b88435] font-semibold">${IDApp.escapeHtml(b.read_time)} • ${IDApp.escapeHtml(b.author)}</div>
+                <a href="/blogs/${b.slug}" class="font-serif-display text-2xl font-bold mt-1 block hover:text-[#b88435] transition">${IDApp.escapeHtml(b.title)}</a>
+                <p class="text-sm text-muted mt-2 line-clamp-3">${IDApp.escapeHtml(b.excerpt)}</p>
+              </div>
+              <a href="/blogs/${b.slug}" class="text-sm font-semibold text-[#b88435] hover:underline pt-2">Read Article →</a>
+            </div>
+          </article>`
+          )
+          .join('');
+      }
+
+      // Contact form
+      document.getElementById('contact-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fd.entries())),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast(data.message || 'Message sent!');
+          e.target.reset();
+        } else {
+          IDApp.showToast(data.error || 'Failed to send', true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

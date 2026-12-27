@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console | ID Luxury Coffee</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/images/id-favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login Gate -->
+    <section id="admin-login-box" class="max-w-md mx-auto surface-card rounded-3xl p-8 space-y-5">
+      <div class="text-center space-y-1">
+        <span class="text-xs uppercase tracking-widest text-[#b88435] font-bold">Store Management</span>
+        <h1 class="font-serif-display text-3xl font-bold">ID Admin Console</h1>
+        <p class="text-xs text-muted">Sign in to manage categories, items, discounts, and orders</p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <input type="email" name="email" required value="admin@gmail.com" placeholder="Admin Email" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+        <input type="password" name="password" required placeholder="Admin Password" class="w-full px-4 py-2.5 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+        <button type="submit" class="w-full py-3 rounded-full btn-gold text-sm cursor-pointer">Sign In as Admin</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#b88435] font-bold">ID Roastery Operations</span>
+          <h1 class="font-serif-display text-4xl font-bold">Admin Dashboard</h1>
+        </div>
+        <button id="admin-logout-btn" type="button" class="px-4 py-2 rounded-xl border border-red-400/50 text-red-500 text-xs font-semibold cursor-pointer">Admin Sign Out</button>
+      </div>
+
+      <div id="admin-stats" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- 1. Add Categories -->
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-serif-display text-2xl font-bold">1. Categories</h2>
+          <form id="add-cat-form" class="flex gap-2">
+            <input type="text" name="name" required placeholder="New category name" class="flex-1 px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <button type="submit" class="px-5 py-2 rounded-xl btn-gold text-xs cursor-pointer">Add Category</button>
+          </form>
+          <div id="admin-cat-list" class="space-y-2 max-h-56 overflow-y-auto text-sm"></div>
+        </div>
+
+        <!-- 3. Add Discounts -->
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-serif-display text-2xl font-bold">3. Discounts &amp; Promo Codes</h2>
+          <form id="add-disc-form" class="grid grid-cols-2 gap-2">
+            <input type="text" name="code" required placeholder="Code (e.g. GOLD20)" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm uppercase" />
+            <select name="type" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-[#fbf7f0] dark:bg-[#180e09] text-sm">
+              <option value="percent">Percent (%)</option>
+              <option value="fixed">Fixed ($)</option>
+            </select>
+            <input type="number" step="0.01" name="value" required placeholder="Value (e.g. 20)" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <input type="number" step="0.01" name="min_order" placeholder="Min order ($)" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <input type="text" name="description" placeholder="Description" class="col-span-2 px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <button type="submit" class="col-span-2 py-2.5 rounded-xl btn-gold text-xs cursor-pointer">Add Discount</button>
+          </form>
+          <div id="admin-disc-list" class="space-y-2 max-h-48 overflow-y-auto text-sm"></div>
+        </div>
+      </div>
+
+      <!-- 2. Add Items & Prices -->
+      <div class="surface-card rounded-2xl p-6 space-y-4">
+        <h2 class="font-serif-display text-2xl font-bold">2. Menu Items &amp; Prices</h2>
+        <form id="add-prod-form" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <input type="text" name="name" required placeholder="Coffee Item Name" class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+          <select id="prod-cat-select" name="category_id" required class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-[#fbf7f0] dark:bg-[#180e09] text-sm"></select>
+          <input type="number" step="0.01" name="price" required placeholder="Price ($)" class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+          <input type="text" name="subtitle" placeholder="Subtitle (e.g. Double Shot)" class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+          <input type="text" name="roast_level" placeholder="Roast (e.g. Medium-Dark)" class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+          <input type="text" name="image_url" value="/images/prod-espresso-gold.jpg" placeholder="Image URL" class="px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+          <label class="flex items-center gap-2 text-xs font-semibold px-2">
+            <input type="checkbox" name="is_popular" value="1" /> Popular Pick
+          </label>
+          <button type="submit" class="py-2.5 rounded-xl btn-gold text-xs cursor-pointer">Add Item</button>
+        </form>
+        <div id="admin-prod-list" class="overflow-x-auto text-sm"></div>
+      </div>
+
+      <!-- 4. View Orders & Place Order -->
+      <div class="grid lg:grid-cols-3 gap-8">
+        <div class="surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-serif-display text-2xl font-bold">4a. Place Order (Admin POS)</h2>
+          <form id="admin-place-order-form" class="space-y-3">
+            <input type="text" name="customer_name" required placeholder="Customer Name" class="w-full px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <input type="tel" name="contact_no" required maxlength="10" pattern="\d{7,10}" placeholder="Contact No. (max 10 digits)" class="w-full px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <input type="text" name="shipping_address" required placeholder="Address or Table #" class="w-full px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+            <select id="admin-order-prod" name="product_id" required class="w-full px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-[#fbf7f0] dark:bg-[#180e09] text-sm"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" name="qty" min="1" value="1" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm" />
+              <input type="text" name="discount_code" placeholder="Promo code" class="px-3 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm uppercase" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl btn-gold text-xs cursor-pointer">Place Order</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 surface-card rounded-2xl p-6 space-y-4">
+          <h2 class="font-serif-display text-2xl font-bold">4b. All Orders</h2>
+          <div id="admin-orders-list" class="space-y-3 max-h-[500px] overflow-y-auto text-sm"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const loginBox = document.getElementById('admin-login-box');
+      const dash = document.getElementById('admin-dashboard');
+
+      async function checkAdmin() {
+        const res = await fetch('/api/admin/me');
+        const { admin } = await res.json();
+        if (admin) {
+          loginBox.classList.add('hidden');
+          dash.classList.remove('hidden');
+          await loadAllAdminData();
+        } else {
+          loginBox.classList.remove('hidden');
+          dash.classList.add('hidden');
+        }
+      }
+
+      async function loadAllAdminData() {
+        const [dashRes, catRes, prodRes, discRes, ordRes] = await Promise.all([
+          fetch('/api/admin/dashboard'),
+          fetch('/api/admin/categories'),
+          fetch('/api/admin/products'),
+          fetch('/api/admin/discounts'),
+          fetch('/api/admin/orders'),
+        ]);
+        const { stats } = await dashRes.json();
+        const { categories } = await catRes.json();
+        const { products } = await prodRes.json();
+        const { discounts } = await discRes.json();
+        const { orders } = await ordRes.json();
+
+        document.getElementById('admin-stats').innerHTML = `
+          <div class="surface-card rounded-2xl p-4"><div class="text-xs text-muted">Total Revenue</div><div class="font-serif-display text-3xl font-bold text-[#b88435]">${IDApp.formatMoney(stats.revenue)}</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-xs text-muted">Total Orders</div><div class="font-serif-display text-3xl font-bold">${stats.orders}</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-xs text-muted">Menu Items</div><div class="font-serif-display text-3xl font-bold">${stats.products}</div></div>
+          <div class="surface-card rounded-2xl p-4"><div class="text-xs text-muted">Customers</div><div class="font-serif-display text-3xl font-bold">${stats.users}</div></div>
+        `;
+
+        // Categories
+        document.getElementById('prod-cat-select').innerHTML = categories
+          .map((c) => `<option value="${c.id}">${IDApp.escapeHtml(c.name)}</option>`)
+          .join('');
+        document.getElementById('admin-cat-list').innerHTML = categories
+          .map(
+            (c) => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-[#d4a353]/25">
+            <span><strong>${IDApp.escapeHtml(c.name)}</strong> <span class="text-xs text-muted">(${c.slug})</span></span>
+            <button type="button" data-del-cat="${c.id}" class="text-xs text-red-500 hover:underline cursor-pointer">Delete</button>
+          </div>`
+          )
+          .join('');
+        document.querySelectorAll('[data-del-cat]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            await fetch(`/api/admin/categories/${b.dataset.delCat}`, { method: 'DELETE' });
+            loadAllAdminData();
+          })
+        );
+
+        // Discounts
+        document.getElementById('admin-disc-list').innerHTML = discounts
+          .map(
+            (d) => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl border border-[#d4a353]/25">
+            <div><strong>${IDApp.escapeHtml(d.code)}</strong> — ${d.value}${d.type === 'percent' ? '%' : '$'} off <span class="text-xs text-muted">(Min $${d.min_order})</span></div>
+            <button type="button" data-del-disc="${d.id}" class="text-xs text-red-500 hover:underline cursor-pointer">Delete</button>
+          </div>`
+          )
+          .join('');
+        document.querySelectorAll('[data-del-disc]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            await fetch(`/api/admin/discounts/${b.dataset.delDisc}`, { method: 'DELETE' });
+            loadAllAdminData();
+          })
+        );
+
+        // Products
+        document.getElementById('admin-order-prod').innerHTML = products
+          .map((p) => `<option value="${p.id}">${IDApp.escapeHtml(p.name)} (${IDApp.formatMoney(p.price)})</option>`)
+          .join('');
+        document.getElementById('admin-prod-list').innerHTML = `
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="border-b border-[#d4a353]/30 text-xs text-muted"><th class="py-2">Name</th><th>Category</th><th>Price</th><th>Popular</th><th></th></tr></thead>
+            <tbody>
+              ${products
+                .map(
+                  (p) => `
+                <tr class="border-b border-[#d4a353]/15">
+                  <td class="py-2 font-semibold">${IDApp.escapeHtml(p.name)}</td>
+                  <td>${IDApp.escapeHtml(p.category_name || '-')}</td>
+                  <td class="font-bold text-[#b88435]">${IDApp.formatMoney(p.price)}</td>
+                  <td>${p.is_popular ? '★ Yes' : 'No'}</td>
+                  <td class="text-right"><button type="button" data-del-prod="${p.id}" class="text-xs text-red-500 hover:underline cursor-pointer">Delete</button></td>
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>`;
+        document.querySelectorAll('[data-del-prod]').forEach((b) =>
+          b.addEventListener('click', async () => {
+            await fetch(`/api/admin/products/${b.dataset.delProd}`, { method: 'DELETE' });
+            loadAllAdminData();
+          })
+        );
+
+        // Orders
+        const statuses = ['Pending', 'Brewing', 'Out for Delivery', 'Delivered', 'Cancelled'];
+        document.getElementById('admin-orders-list').innerHTML = orders.length
+          ? orders
+              .map((o) => {
+                const items = JSON.parse(o.items_json || '[]');
+                return `
+              <div class="p-4 rounded-xl border border-[#d4a353]/25 space-y-2">
+                <div class="flex flex-wrap justify-between gap-2">
+                  <div><strong>${IDApp.escapeHtml(o.order_number)}</strong> • ${IDApp.escapeHtml(o.customer_name)} (${IDApp.escapeHtml(o.contact_no)})</div>
+                  <div class="font-bold text-[#b88435]">${IDApp.formatMoney(o.total)}</div>
+                </div>
+                <div class="text-xs text-muted">${items.map((i) => `${i.qty}× ${IDApp.escapeHtml(i.name)}`).join(', ')} • ${IDApp.escapeHtml(o.shipping_address)}</div>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[11px] text-muted">Placed by: ${IDApp.escapeHtml(o.placed_by)}</span>
+                  <select data-order-status="${o.id}" class="px-2.5 py-1 rounded-lg border border-[#d4a353]/40 bg-[#fbf7f0] dark:bg-[#180e09] text-xs font-semibold">
+                    ${statuses.map((s) => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </div>
+              </div>`;
+              })
+              .join('')
+          : '<p class="text-muted">No orders yet.</p>';
+
+        document.querySelectorAll('[data-order-status]').forEach((sel) =>
+          sel.addEventListener('change', async () => {
+            await fetch(`/api/admin/orders/${sel.dataset.orderStatus}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: sel.value }),
+            });
+            IDApp.showToast('Order status updated');
+          })
+        );
+      }
+
+      document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fd.entries())),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast('Admin signed in');
+          checkAdmin();
+        } else {
+          IDApp.showToast(data.error || 'Login failed', true);
+        }
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+        await fetch('/api/admin/logout', { method: 'POST' });
+        checkAdmin();
+      });
+
+      document.getElementById('add-cat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/admin/categories', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fd.entries())),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast('Category added');
+          e.target.reset();
+          loadAllAdminData();
+        } else IDApp.showToast(data.error, true);
+      });
+
+      document.getElementById('add-disc-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const res = await fetch('/api/admin/discounts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fd.entries())),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast('Discount added');
+          e.target.reset();
+          loadAllAdminData();
+        } else IDApp.showToast(data.error, true);
+      });
+
+      document.getElementById('add-prod-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const payload = Object.fromEntries(fd.entries());
+        payload.is_popular = e.target.is_popular.checked;
+        const res = await fetch('/api/admin/products', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast('Item added to menu');
+          e.target.reset();
+          loadAllAdminData();
+        } else IDApp.showToast(data.error, true);
+      });
+
+      document.getElementById('admin-place-order-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const obj = Object.fromEntries(fd.entries());
+        const res = await fetch('/api/admin/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer_name: obj.customer_name,
+            contact_no: obj.contact_no,
+            shipping_address: obj.shipping_address,
+            discount_code: obj.discount_code,
+            items: [{ product_id: Number(obj.product_id), qty: Number(obj.qty || 1) }],
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.showToast(`Order ${data.order.order_number} placed!`);
+          e.target.reset();
+          loadAllAdminData();
+        } else IDApp.showToast(data.error, true);
+      });
+
+      checkAdmin();
+    });
+  </script>
+</body>
+</html>

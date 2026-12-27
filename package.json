@@ -1,0 +1,32 @@
+{
+  "name": "id-luxury-coffee",
+  "version": "1.0.0",
+  "description": "ID — Luxury Coffee Storefront, Artisanal Roastery & Admin Console with Node.js, SQLite, Tailwind CSS, and SEO.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/e2e.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "coffee",
+    "luxury-coffee",
+    "espresso",
+    "ecommerce",
+    "nodejs",
+    "sqlite",
+    "express",
+    "render"
+  ],
+  "author": "ID Luxury Coffee",
+  "license": "MIT",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  }
+}

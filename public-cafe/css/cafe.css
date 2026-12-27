@@ -1,0 +1,64 @@
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes floatAlt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-1.5deg); }
+}
+
+@keyframes steamRise {
+  0% { transform: translateY(6px) scaleX(1); opacity: 0; }
+  35% { opacity: 0.75; }
+  100% { transform: translateY(-28px) scaleX(1.25); opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 6.5s ease-in-out 0.8s infinite;
+}
+
+.steam-1 {
+  animation: steamRise 2.8s ease-out infinite;
+}
+
+.steam-2 {
+  animation: steamRise 2.8s ease-out 0.9s infinite;
+}
+
+.steam-3 {
+  animation: steamRise 2.8s ease-out 1.8s infinite;
+}
+
+.cafe-card {
+  animation: fadeUp 0.5s ease-out both;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.cafe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px -12px rgba(44, 26, 16, 0.22);
+}
+
+.cafe-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cafe-card:hover img {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow, .animate-float-alt, .steam-1, .steam-2, .steam-3, .cafe-card {
+    animation: none !important;
+  }
+}
