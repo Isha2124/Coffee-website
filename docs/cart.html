@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart &amp; Checkout | ID Luxury Coffee</title>
+  <meta name="description" content="Review your ID Luxury Coffee order, apply promo codes, and complete secure checkout with fast delivery." />
+  <meta name="keywords" content="ID coffee cart, coffee checkout, promo code, coffee delivery" />
+  <link rel="icon" type="image/svg+xml" href="images/id-favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="font-serif-display text-4xl font-bold mb-8">Your Coffee Order</h1>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+      <div id="cart-items-col" class="lg:col-span-2 space-y-4"></div>
+
+      <div class="surface-card rounded-2xl p-6 space-y-5 h-fit">
+        <h2 class="font-serif-display text-2xl font-bold">Order Summary</h2>
+
+        <div class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="Promo code (e.g. IDGOLD15)"
+            class="flex-1 px-3.5 py-2 rounded-xl border border-[#d4a353]/40 bg-transparent text-sm uppercase focus:outline-none focus:border-[#d4a353]" />
+          <button id="apply-promo-btn" type="button" class="px-4 py-2 rounded-xl border border-[#d4a353] text-xs font-bold hover:bg-[#d4a353] hover:text-[#140a05] transition cursor-pointer">Apply</button>
+        </div>
+
+        <div class="space-y-2 text-sm border-t border-[#d4a353]/20 pt-4">
+          <div class="flex justify-between"><span class="text-muted">Subtotal</span><span id="sum-subtotal">\$0.00</span></div>
+          <div class="flex justify-between"><span class="text-muted">Discount</span><span id="sum-discount" class="text-emerald-600 font-semibold">-\$0.00</span></div>
+          <div class="flex justify-between"><span class="text-muted">Delivery (Free \$25+)</span><span id="sum-delivery">\$0.00</span></div>
+          <div class="flex justify-between text-lg font-bold pt-2 border-t border-[#d4a353]/20">
+            <span>Total</span><span id="sum-total" class="text-[#b88435]">\$0.00</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="space-y-3 border-t border-[#d4a353]/20 pt-4">
+          <h3 class="font-semibold text-sm">Delivery Details</h3>
+          <input type="text" name="customer_name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm" />
+          <input type="email" name="customer_email" placeholder="Email Address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm" />
+          <input type="tel" name="contact_no" required maxlength="10" pattern="\d{7,10}" placeholder="Contact No. (max 10 digits)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm" />
+          <textarea name="shipping_address" rows="2" required placeholder="Full Delivery Address" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d4a353]/35 bg-transparent text-sm"></textarea>
+          <select name="payment_method" class="w-full px-3.5 py-2.5 rounded-xl border border-[#d4a353]/35 bg-[#fbf7f0] dark:bg-[#180e09] text-sm">
+            <option value="Card / Online">Secure Card / Online Payment</option>
+            <option value="Apple Pay / Google Pay">Digital Wallet</option>
+            <option value="Cash on Delivery">Cash on Delivery</option>
+          </select>
+          <button type="submit" class="w-full py-3.5 rounded-full btn-gold text-sm cursor-pointer">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      let appliedCode = '';
+      let discountAmount = 0;
+
+      // Prefill user details if signed in
+      try {
+        const meRes = await fetch('/api/auth/me');
+        if (meRes.ok) {
+          const { user } = await meRes.json();
+          if (user) {
+            const f = document.getElementById('checkout-form');
+            f.customer_name.value = user.name || '';
+            f.customer_email.value = user.email || '';
+            f.contact_no.value = user.contact_no || '';
+            f.shipping_address.value = user.address || '';
+          }
+        }
+      } catch {}
+
+      function renderCart() {
+        const cart = IDApp.getCart();
+        const host = document.getElementById('cart-items-col');
+        if (!cart.length) {
+          host.innerHTML = `
+            <div class="surface-card rounded-2xl p-10 text-center space-y-4">
+              <div class="text-4xl">☕</div>
+              <h2 class="font-serif-display text-2xl font-bold">Your cup is currently empty</h2>
+              <a href="menu.html" class="inline-block px-6 py-3 rounded-full btn-gold text-sm">Explore Menu</a>
+            </div>`;
+        } else {
+          host.innerHTML = cart
+            .map(
+              (item, idx) => `
+            <div class="surface-card rounded-2xl p-4 flex items-center gap-4">
+              <img src="${item.image_url}" alt="${IDApp.escapeHtml(item.name)}" class="w-20 h-20 rounded-xl object-cover" />
+              <div class="flex-1">
+                <a href="product.html?slug=${item.slug}" class="font-serif-display text-xl font-bold hover:text-[#b88435]">${IDApp.escapeHtml(item.name)}</a>
+                <div class="text-xs text-muted">${IDApp.formatMoney(item.price)} each</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-dec="${idx}" class="w-8 h-8 rounded-lg border border-[#d4a353]/40 font-bold cursor-pointer">-</button>
+                <span class="w-6 text-center text-sm font-bold">${item.qty}</span>
+                <button type="button" data-inc="${idx}" class="w-8 h-8 rounded-lg border border-[#d4a353]/40 font-bold cursor-pointer">+</button>
+              </div>
+              <div class="font-bold text-sm w-16 text-right">${IDApp.formatMoney(item.price * item.qty)}</div>
+              <button type="button" data-del="${idx}" class="text-xs text-red-500 hover:underline cursor-pointer">Remove</button>
+            </div>`
+            )
+            .join('');
+
+          host.querySelectorAll('[data-dec]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const c = IDApp.getCart();
+              const i = Number(b.dataset.dec);
+              if (c[i].qty > 1) c[i].qty -= 1;
+              else c.splice(i, 1);
+              IDApp.saveCart(c);
+              renderCart();
+            })
+          );
+          host.querySelectorAll('[data-inc]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const c = IDApp.getCart();
+              c[Number(b.dataset.inc)].qty += 1;
+              IDApp.saveCart(c);
+              renderCart();
+            })
+          );
+          host.querySelectorAll('[data-del]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const c = IDApp.getCart();
+              c.splice(Number(b.dataset.del), 1);
+              IDApp.saveCart(c);
+              renderCart();
+            })
+          );
+        }
+
+        const subtotal = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
+        const afterDisc = Math.max(0, subtotal - discountAmount);
+        const delivery = cart.length === 0 ? 0 : afterDisc >= 25 ? 0 : 3.5;
+        const total = afterDisc + delivery;
+
+        document.getElementById('sum-subtotal').textContent = IDApp.formatMoney(subtotal);
+        document.getElementById('sum-discount').textContent = `-${IDApp.formatMoney(discountAmount)}`;
+        document.getElementById('sum-delivery').textContent =
+          delivery === 0 && cart.length ? 'FREE' : IDApp.formatMoney(delivery);
+        document.getElementById('sum-total').textContent = IDApp.formatMoney(total);
+      }
+
+      document.getElementById('apply-promo-btn')?.addEventListener('click', async () => {
+        const code = document.getElementById('promo-input').value.trim();
+        const subtotal = IDApp.getCart().reduce((s, i) => s + i.price * i.qty, 0);
+        if (!code) return;
+        const res = await fetch('/api/discounts/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, subtotal }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          appliedCode = data.discount.code;
+          discountAmount = data.discountAmount;
+          IDApp.showToast(`Applied ${appliedCode}!`);
+          renderCart();
+        } else {
+          appliedCode = '';
+          discountAmount = 0;
+          IDApp.showToast(data.error || 'Invalid code', true);
+          renderCart();
+        }
+      });
+
+      document.getElementById('checkout-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cart = IDApp.getCart();
+        if (!cart.length) return IDApp.showToast('Your cart is empty', true);
+        const fd = new FormData(e.target);
+        const payload = {
+          ...Object.fromEntries(fd.entries()),
+          discount_code: appliedCode,
+          items: cart.map((i) => ({ product_id: i.id, qty: i.qty })),
+        };
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          IDApp.saveCart([]);
+          IDApp.showToast(`Order ${data.order.order_number} placed!`);
+          setTimeout(() => {
+            window.location.href = '/orders';
+          }, 900);
+        } else {
+          IDApp.showToast(data.error || 'Order failed', true);
+        }
+      });
+
+      renderCart();
+    });
+  </script>
+</body>
+</html>
