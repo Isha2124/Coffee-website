@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders &amp; Loyalty Rewards | ID Luxury Coffee</title>
+  <meta name="description" content="Track your ID Luxury Coffee orders and view your Golden Reserve loyalty points." />
+  <link rel="icon" type="image/svg+xml" href="/images/id-favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="site-header"></div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div id="account-banner" class="surface-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>Loading account...</div>
+    </div>
+    <div id="orders-list" class="space-y-4"></div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const meRes = await fetch('/api/auth/me');
+      const { user } = await meRes.json();
+      const banner = document.getElementById('account-banner');
+      const list = document.getElementById('orders-list');
+
+      if (!user) {
+        banner.innerHTML = `
+          <div>
+            <h1 class="font-serif-display text-3xl font-bold">Sign in to view your orders</h1>
+            <p class="text-sm text-muted mt-1">Track deliveries and check your ID Golden Reserve points.</p>
+          </div>
+          <div class="flex gap-3">
+            <a href="/login" class="px-6 py-2.5 rounded-full btn-gold text-sm">Sign In</a>
+            <a href="/register" class="px-6 py-2.5 rounded-full border border-[#d4a353]/50 text-sm font-semibold">Register</a>
+          </div>`;
+        return;
+      }
+
+      banner.innerHTML = `
+        <div>
+          <span class="text-xs uppercase tracking-widest text-[#b88435] font-bold">Golden Reserve Member</span>
+          <h1 class="font-serif-display text-3xl font-bold">${IDApp.escapeHtml(user.name)}</h1>
+          <p class="text-xs text-muted">${IDApp.escapeHtml(user.email)} • ${IDApp.escapeHtml(user.contact_no)} • ${IDApp.escapeHtml(user.address)}</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="px-4 py-2 rounded-xl bg-[#d4a353]/15 border border-[#d4a353]/40 text-center">
+            <div class="text-xl font-bold text-[#b88435]">${user.loyalty_points}</div>
+            <div class="text-[11px] text-muted">Loyalty Points</div>
+          </div>
+          <button id="logout-btn" type="button" class="px-4 py-2 rounded-xl border border-red-400/50 text-red-500 text-xs font-semibold cursor-pointer">Sign Out</button>
+        </div>`;
+
+      document.getElementById('logout-btn')?.addEventListener('click', async () => {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/';
+      });
+
+      const ordRes = await fetch('/api/orders/my');
+      const { orders } = await ordRes.json();
+      list.innerHTML = orders.length
+        ? orders
+            .map((o) => {
+              const items = JSON.parse(o.items_json || '[]');
+              return `
+            <div class="surface-card rounded-2xl p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#d4a353]/20 pb-3">
+                <div>
+                  <span class="font-bold text-[#b88435]">${IDApp.escapeHtml(o.order_number)}</span>
+                  <span class="text-xs text-muted ml-2">${IDApp.escapeHtml(o.created_at)}</span>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#d4a353]/20 text-[#b88435]">${IDApp.escapeHtml(o.status)}</span>
+              </div>
+              <div class="text-sm space-y-1">
+                ${items.map((i) => `<div>${i.qty}× ${IDApp.escapeHtml(i.name)} — ${IDApp.formatMoney(i.line_total)}</div>`).join('')}
+              </div>
+              <div class="flex justify-between text-sm font-bold pt-2 border-t border-[#d4a353]/20">
+                <span>Total (${IDApp.escapeHtml(o.payment_method)})</span>
+                <span class="text-[#b88435]">${IDApp.formatMoney(o.total)}</span>
+              </div>
+            </div>`;
+            })
+            .join('')
+        : '<div class="surface-card rounded-2xl p-8 text-center text-muted">You have not placed any orders yet. <a href="/menu" class="text-[#b88435] underline">Explore our menu</a>.</div>';
+    });
+  </script>
+</body>
+</html>

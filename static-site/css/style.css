@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #fbf7f0;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3eadc;
+  --text-primary: #1c1009;
+  --text-secondary: #5c4333;
+  --border-subtle: rgba(180, 129, 53, 0.25);
+  --gold: #d4a353;
+  --gold-light: #f6d99c;
+  --gold-deep: #9c6a21;
+  --bg-header: rgba(251, 247, 240, 0.96);
+  --text-header: #1c1009;
+  --bg-hero: linear-gradient(135deg, #fbf6ee 0%, #f4e7d4 55%, #ead6b9 100%);
+  --text-hero: #1c1009;
+  --text-hero-sub: #5c4333;
+  --bg-loyalty: linear-gradient(90deg, #f3e6d3 0%, #ead5b7 50%, #f3e6d3 100%);
+  --bg-footer: #efe2cf;
+  --text-footer: #1c1009;
+  --text-footer-muted: #5c4333;
+  --shadow-card: 0 14px 35px -12px rgba(28, 16, 9, 0.14);
+}
+
+html[data-theme='dark'] {
+  --bg-page: #0e0805;
+  --bg-surface: #180e09;
+  --bg-elevated: #23140d;
+  --text-primary: #faf3e8;
+  --text-secondary: #cfb99e;
+  --border-subtle: rgba(212, 163, 83, 0.26);
+  --bg-header: rgba(18, 9, 5, 0.95);
+  --text-header: #faf3e8;
+  --bg-hero: linear-gradient(135deg, #0c0603 0%, #1c0f08 55%, #2d170b 100%);
+  --text-hero: #faf3e8;
+  --text-hero-sub: #d9c3aa;
+  --bg-loyalty: linear-gradient(90deg, #140b06 0%, #24130a 50%, #140b06 100%);
+  --bg-footer: #0b0604;
+  --text-footer: #e8d9c5;
+  --text-footer-muted: #bfa88e;
+  --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+.theme-header {
+  background-color: var(--bg-header);
+  color: var(--text-header);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-hero {
+  background: var(--bg-hero);
+  color: var(--text-hero);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.theme-hero-sub {
+  color: var(--text-hero-sub);
+}
+
+.theme-loyalty {
+  background: var(--bg-loyalty);
+  color: var(--text-hero);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.theme-footer {
+  background-color: var(--bg-footer);
+  color: var(--text-footer);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-footer-muted {
+  color: var(--text-footer-muted);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 163, 83, 0.65);
+}
+
+.surface-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f8dfab 0%, #d4a353 55%, #b37a27 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #e5b869 0%, #c9923d 100%);
+  color: #160c06;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+  box-shadow: 0 10px 24px -8px rgba(212, 163, 83, 0.55);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px -8px rgba(212, 163, 83, 0.72);
+}
+
+/* Floating Coffee Elements & Steam */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-6deg);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(8px) scaleX(1);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-38px) scaleX(1.35);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 4.6s ease-in-out infinite;
+}
+
+.steam-wisp-1 {
+  animation: steamRise 3.2s ease-out infinite;
+}
+.steam-wisp-2 {
+  animation: steamRise 3.8s ease-out 0.9s infinite;
+}
+.steam-wisp-3 {
+  animation: steamRise 3.5s ease-out 1.7s infinite;
+}
+
+/* Toast */
+#id-toast {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
