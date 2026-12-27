@@ -1,6 +1,55 @@
 (() => {
   const CART_KEY = 'id_coffee_cart';
   const THEME_KEY = 'id_coffee_theme';
+  const CURRENCY_KEY = 'id_coffee_currency';
+  const RATES_CACHE_KEY = 'id_coffee_fx_rates';
+
+  const CURRENCIES = {
+    USD: { code: 'USD', symbol: '$', label: 'USD ($)' },
+    INR: { code: 'INR', symbol: '₹', label: 'INR (₹)' },
+    GBP: { code: 'GBP', symbol: '£', label: 'GBP (£)' },
+    EUR: { code: 'EUR', symbol: '€', label: 'EUR (€)' },
+    AED: { code: 'AED', symbol: 'د.إ', label: 'AED (د.إ)' },
+  };
+
+  let fxRates = { USD: 1 };
+
+  function getCurrency() {
+    const saved = localStorage.getItem(CURRENCY_KEY);
+    return CURRENCIES[saved] ? saved : 'USD';
+  }
+
+  function setCurrency(code) {
+    if (!CURRENCIES[code]) return;
+    localStorage.setItem(CURRENCY_KEY, code);
+    const sel = document.getElementById('currency-selector');
+    if (sel) sel.value = code;
+    window.dispatchEvent(new CustomEvent('id:currency-changed', { detail: { currency: code } }));
+  }
+
+  async function loadExchangeRates() {
+    try {
+      const cached = JSON.parse(localStorage.getItem(RATES_CACHE_KEY) || 'null');
+      if (cached && cached.rates && Date.now() - cached.ts < 6 * 60 * 60 * 1000) {
+        fxRates = { USD: 1, ...cached.rates };
+        return;
+      }
+    } catch {}
+
+    try {
+      const res = await fetch('https://open.er-api.com/v6/latest/USD');
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.rates) {
+          fxRates = { USD: 1, ...data.rates };
+          localStorage.setItem(RATES_CACHE_KEY, JSON.stringify({ ts: Date.now(), rates: data.rates }));
+          window.dispatchEvent(new CustomEvent('id:currency-changed', { detail: { currency: getCurrency() } }));
+        }
+      }
+    } catch {
+      // Keep original USD prices if exchange rates cannot load
+    }
+  }
 
   // -------------------------------------------------------------------------
   // Theme (Default: Light mode with Light/Dark toggle)
@@ -119,8 +168,8 @@
       headerHost.innerHTML = `
         <header class="sticky top-0 z-40 backdrop-blur-md theme-header border-b border-[#d4a353]/25">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
-            <a href="/" class="flex items-center gap-3 group">
-              <img src="/images/id-logo.svg" alt="ID Luxury Coffee Logo" class="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition" />
+            <a href="index.html" class="flex items-center gap-3 group">
+              <img src="images/id-logo.svg" alt="ID Luxury Coffee Logo" class="w-10 h-10 rounded-xl shadow-md group-hover:scale-105 transition" />
               <div>
                 <span class="font-serif-display text-2xl font-bold tracking-wider gold-gradient-text leading-none block">ID</span>
                 <span class="text-[10px] uppercase tracking-[0.25em] text-[#d4a353]/85 block">Luxury Coffee</span>
@@ -128,20 +177,30 @@
             </a>
 
             <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
-              <a href="/" class="hover:text-[#f6d99c] transition">Home</a>
-              <a href="/menu" class="hover:text-[#f6d99c] transition">Menu</a>
-              <a href="/#about" class="hover:text-[#f6d99c] transition">Our Story</a>
-              <a href="/#loyalty" class="hover:text-[#f6d99c] transition">Rewards</a>
-              <a href="/blogs" class="hover:text-[#f6d99c] transition">Journal</a>
-              <a href="/#contact" class="hover:text-[#f6d99c] transition">Contact</a>
+              <a href="index.html" class="hover:text-[#f6d99c] transition">Home</a>
+              <a href="menu.html" class="hover:text-[#f6d99c] transition">Menu</a>
+              <a href="index.html#about" class="hover:text-[#f6d99c] transition">Our Story</a>
+              <a href="index.html#loyalty" class="hover:text-[#f6d99c] transition">Rewards</a>
+              <a href="blogs.html" class="hover:text-[#f6d99c] transition">Journal</a>
+              <a href="index.html#contact" class="hover:text-[#f6d99c] transition">Contact</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
+              <select id="currency-selector" aria-label="Select Currency" title="Select Currency"
+                class="px-2.5 py-1.5 rounded-full border border-[#d4a353]/50 bg-[#140a05]/80 text-[#f6d99c] text-xs font-semibold cursor-pointer focus:outline-none focus:border-[#d4a353]">
+                ${Object.values(CURRENCIES)
+                  .map(
+                    (c) =>
+                      `<option value="${c.code}" ${c.code === getCurrency() ? 'selected' : ''}>${c.label}</option>`
+                  )
+                  .join('')}
+              </select>
+
               <button id="theme-toggle-btn" type="button" title="Toggle Light / Dark Theme"
                 class="px-3 py-1.5 rounded-full border border-[#d4a353]/50 bg-[#d4a353]/15 hover:bg-[#d4a353]/25 text-[#9c6a21] dark:text-[#f6d99c] flex items-center gap-1.5 transition cursor-pointer">
               </button>
 
-              <a href="/cart" class="relative px-3.5 py-1.5 rounded-full border border-[#d4a353]/50 bg-[#d4a353]/10 hover:bg-[#d4a353]/20 text-sm font-semibold flex items-center gap-2 transition">
+              <a href="cart.html" class="relative px-3.5 py-1.5 rounded-full border border-[#d4a353]/50 bg-[#d4a353]/10 hover:bg-[#d4a353]/20 text-sm font-semibold flex items-center gap-2 transition">
                 <span>🛒</span>
                 <span class="hidden sm:inline">Cart</span>
                 <span class="cart-count-badge px-1.5 py-0.5 text-[11px] rounded-full bg-[#d4a353] text-[#160c06] font-bold">0</span>
@@ -149,8 +208,8 @@
 
               ${
                 user
-                  ? `<a href="/orders" class="px-3.5 py-1.5 rounded-full bg-[#d4a353]/20 border border-[#d4a353]/45 text-[#f6d99c] text-xs sm:text-sm font-semibold hover:bg-[#d4a353]/30 transition">${escapeHtml(user.name.split(' ')[0])} (${user.loyalty_points} pts)</a>`
-                  : `<a href="/login" class="px-4 py-1.5 rounded-full btn-gold text-xs sm:text-sm">Sign In</a>`
+                  ? `<a href="orders.html" class="px-3.5 py-1.5 rounded-full bg-[#d4a353]/20 border border-[#d4a353]/45 text-[#f6d99c] text-xs sm:text-sm font-semibold hover:bg-[#d4a353]/30 transition">${escapeHtml(user.name.split(' ')[0])} (${user.loyalty_points} pts)</a>`
+                  : `<a href="login.html" class="px-4 py-1.5 rounded-full btn-gold text-xs sm:text-sm">Sign In</a>`
               }
 
               <button id="mobile-menu-btn" type="button" aria-label="Open menu"
@@ -161,17 +220,20 @@
           </div>
 
           <div id="mobile-nav" class="hidden md:hidden px-4 pb-4 pt-2 border-t border-[#d4a353]/20 space-y-2 text-sm theme-header">
-            <a href="/" class="block py-1.5 hover:text-[#f6d99c]">Home</a>
-            <a href="/menu" class="block py-1.5 hover:text-[#f6d99c]">Explore Menu</a>
-            <a href="/#about" class="block py-1.5 hover:text-[#f6d99c]">Our Story</a>
-            <a href="/#loyalty" class="block py-1.5 hover:text-[#f6d99c]">Loyalty Rewards</a>
-            <a href="/blogs" class="block py-1.5 hover:text-[#f6d99c]">Coffee Journal</a>
-            <a href="/orders" class="block py-1.5 hover:text-[#f6d99c]">My Orders</a>
-            <a href="/admin" class="block py-1.5 text-[#d4a353]">Admin Console</a>
+            <a href="index.html" class="block py-1.5 hover:text-[#f6d99c]">Home</a>
+            <a href="menu.html" class="block py-1.5 hover:text-[#f6d99c]">Explore Menu</a>
+            <a href="index.html#about" class="block py-1.5 hover:text-[#f6d99c]">Our Story</a>
+            <a href="index.html#loyalty" class="block py-1.5 hover:text-[#f6d99c]">Loyalty Rewards</a>
+            <a href="blogs.html" class="block py-1.5 hover:text-[#f6d99c]">Coffee Journal</a>
+            <a href="orders.html" class="block py-1.5 hover:text-[#f6d99c]">My Orders</a>
+            <a href="admin.html" class="block py-1.5 text-[#d4a353]">Admin Console</a>
           </div>
         </header>
       `;
 
+      document.getElementById('currency-selector')?.addEventListener('change', (e) => {
+        setCurrency(e.target.value);
+      });
       document.getElementById('theme-toggle-btn')?.addEventListener('click', toggleTheme);
       document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
         document.getElementById('mobile-nav')?.classList.toggle('hidden');
@@ -185,7 +247,7 @@
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             <div class="space-y-4">
               <div class="flex items-center gap-3">
-                <img src="/images/id-logo.svg" alt="ID Coffee" class="w-11 h-11 rounded-xl" />
+                <img src="images/id-logo.svg" alt="ID Coffee" class="w-11 h-11 rounded-xl" />
                 <div>
                   <span class="font-serif-display text-2xl font-bold gold-gradient-text block leading-none">ID</span>
                   <span class="text-[10px] uppercase tracking-[0.25em] text-[#b88435]">Luxury Coffee House</span>
@@ -205,22 +267,22 @@
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#9c6a21] mb-4">Explore ID</h3>
               <ul class="space-y-2.5 text-sm theme-footer-muted">
-                <li><a href="/" class="hover:text-[#f6d99c] transition">Home</a></li>
-                <li><a href="/menu" class="hover:text-[#f6d99c] transition">Coffee Menu</a></li>
-                <li><a href="/#about" class="hover:text-[#f6d99c] transition">Our Story</a></li>
-                <li><a href="/blogs" class="hover:text-[#f6d99c] transition">Coffee Journal</a></li>
-                <li><a href="/#loyalty" class="hover:text-[#f6d99c] transition">Golden Rewards</a></li>
+                <li><a href="index.html" class="hover:text-[#f6d99c] transition">Home</a></li>
+                <li><a href="menu.html" class="hover:text-[#f6d99c] transition">Coffee Menu</a></li>
+                <li><a href="index.html#about" class="hover:text-[#f6d99c] transition">Our Story</a></li>
+                <li><a href="blogs.html" class="hover:text-[#f6d99c] transition">Coffee Journal</a></li>
+                <li><a href="index.html#loyalty" class="hover:text-[#f6d99c] transition">Golden Rewards</a></li>
               </ul>
             </div>
 
             <div>
               <h3 class="font-serif-display text-xl font-bold text-[#9c6a21] mb-4">Account &amp; Care</h3>
               <ul class="space-y-2.5 text-sm theme-footer-muted">
-                <li><a href="/login" class="hover:text-[#f6d99c] transition">Customer Sign In</a></li>
-                <li><a href="/register" class="hover:text-[#f6d99c] transition">Create Account</a></li>
-                <li><a href="/orders" class="hover:text-[#f6d99c] transition">Track My Orders</a></li>
-                <li><a href="/cart" class="hover:text-[#f6d99c] transition">Shopping Cart</a></li>
-                <li><a href="/admin" class="hover:text-[#f6d99c] transition">Admin Console</a></li>
+                <li><a href="login.html" class="hover:text-[#f6d99c] transition">Customer Sign In</a></li>
+                <li><a href="register.html" class="hover:text-[#f6d99c] transition">Create Account</a></li>
+                <li><a href="orders.html" class="hover:text-[#f6d99c] transition">Track My Orders</a></li>
+                <li><a href="cart.html" class="hover:text-[#f6d99c] transition">Shopping Cart</a></li>
+                <li><a href="admin.html" class="hover:text-[#f6d99c] transition">Admin Console</a></li>
               </ul>
             </div>
 
@@ -272,7 +334,14 @@
   }
 
   function formatMoney(n) {
-    return `$${Number(n || 0).toFixed(2)}`;
+    const amount = Number(n || 0);
+    const code = getCurrency();
+    const rate = fxRates[code];
+    if (!rate || code === 'USD') {
+      return `$${amount.toFixed(2)}`;
+    }
+    const symbol = CURRENCIES[code].symbol;
+    return `${symbol}${(amount * rate).toFixed(2)}`;
   }
 
   window.IDApp = {
@@ -283,10 +352,13 @@
     showToast,
     escapeHtml,
     formatMoney,
+    getCurrency,
+    setCurrency,
     renderLayout,
   };
 
   document.addEventListener('DOMContentLoaded', () => {
+    loadExchangeRates();
     renderLayout();
   });
 })();

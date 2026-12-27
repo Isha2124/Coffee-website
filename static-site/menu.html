@@ -7,9 +7,9 @@
   <meta name="description" content="Explore ID Luxury Coffee's full menu of 9-bar golden crema espresso, velvet lattes, 18-hour Kyoto cold brew, and small-batch reserve beans." />
   <meta name="keywords" content="ID coffee menu, espresso online, cold brew delivery, artisan lattes, reserve coffee beans" />
   <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/svg+xml" href="/images/id-favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="images/id-favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="min-h-screen flex flex-col">
   <div id="site-header"></div>
@@ -29,15 +29,25 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="/js/app.js"></script>
+  <script src="js/static-data.js"></script>
+  <script src="js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       let activeCat = 'all';
       let searchTerm = '';
       let allProducts = [];
 
-      const catRes = await fetch('/api/categories');
-      const { categories } = catRes.ok ? await catRes.json() : { categories: [] };
+      let categories = [];
+      try {
+        const catRes = await fetch('/api/categories');
+        if (catRes.ok) {
+          const data = await catRes.json();
+          categories = data.categories || [];
+        }
+      } catch {}
+      if (!categories.length && window.ID_STATIC_DATA) {
+        categories = window.ID_STATIC_DATA.categories || [];
+      }
 
       function renderTabs() {
         const host = document.getElementById('category-tabs');
@@ -66,9 +76,26 @@
         const params = new URLSearchParams();
         if (activeCat !== 'all') params.set('category', activeCat);
         if (searchTerm) params.set('q', searchTerm);
-        const res = await fetch(`/api/products?${params.toString()}`);
-        const data = await res.json();
-        allProducts = data.products || [];
+        allProducts = [];
+        try {
+          const res = await fetch(`/api/products?${params.toString()}`);
+          if (res.ok) {
+            const data = await res.json();
+            allProducts = data.products || [];
+          }
+        } catch {}
+        if (!allProducts.length && window.ID_STATIC_DATA) {
+          const q = searchTerm.trim().toLowerCase();
+          allProducts = (window.ID_STATIC_DATA.products || []).filter((p) => {
+            const catMatch = activeCat === 'all' || p.category_slug === activeCat;
+            const qMatch =
+              !q ||
+              (p.name && p.name.toLowerCase().includes(q)) ||
+              (p.description && p.description.toLowerCase().includes(q)) ||
+              (p.tasting_notes && p.tasting_notes.toLowerCase().includes(q));
+            return catMatch && qMatch;
+          });
+        }
 
         const grid = document.getElementById('menu-grid');
         grid.innerHTML = allProducts.length
@@ -76,7 +103,7 @@
               .map(
                 (p) => `
             <article class="surface-card rounded-2xl overflow-hidden flex flex-col">
-              <a href="/product/${p.slug}" class="block relative overflow-hidden">
+              <a href="product.html?slug=${p.slug}" class="block relative overflow-hidden">
                 <img src="${p.image_url}" alt="${IDApp.escapeHtml(p.name)}" class="w-full h-52 object-cover hover:scale-105 transition duration-500" />
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#140a05]/85 text-[#f6d99c] border border-[#d4a353]/40">
                   ${IDApp.escapeHtml(p.category_name || p.roast_level)}
@@ -84,7 +111,7 @@
               </a>
               <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <a href="/product/${p.slug}" class="font-serif-display text-2xl font-bold hover:text-[#b88435] transition block">${IDApp.escapeHtml(p.name)}</a>
+                  <a href="product.html?slug=${p.slug}" class="font-serif-display text-2xl font-bold hover:text-[#b88435] transition block">${IDApp.escapeHtml(p.name)}</a>
                   <p class="text-xs text-muted mt-1">${IDApp.escapeHtml(p.subtitle)}</p>
                   <p class="text-xs text-muted mt-2">Notes: ${IDApp.escapeHtml(p.tasting_notes)}</p>
                 </div>
@@ -108,6 +135,10 @@
 
       document.getElementById('menu-search')?.addEventListener('input', (e) => {
         searchTerm = e.target.value.trim();
+        loadProducts();
+      });
+
+      window.addEventListener('id:currency-changed', () => {
         loadProducts();
       });
 
